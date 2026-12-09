@@ -14,6 +14,44 @@ em { font-weight: 400; }
 .header-inner { max-width: 1440px; padding: 0 5%; margin: auto; min-height: 98px; display: grid; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); align-items: center; }
 .brand { grid-column: 2; position: relative; width: 170px; height: 98px; overflow: hidden; }
 .header-inner nav { grid-column: 3; }
+.header-social { grid-column: 1; justify-self: start; position: relative; font-size: 13px; font-weight: 600; }
+.header-social summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 48px;
+  list-style: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.header-social summary::-webkit-details-marker { display: none; }
+.header-social summary::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.header-social[open] summary::after { transform: rotate(225deg); }
+.header-social summary:focus-visible { outline: 3px solid #a78044; outline-offset: 3px; }
+.header-social-links {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 144px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px #183e321a;
+}
+.header-social-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 12px;
+}
+.header-social-links a:hover { color: var(--averex-green); }
 .averex-logo { position: absolute; width: 170px; height: 170px; max-width: none; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 nav { display: flex; gap: 32px; justify-content: flex-end; font-size: 13px; font-weight: 600; }
 nav a { padding: 12px 0; }
@@ -101,10 +139,10 @@ h3 { margin-top: 10px; font-size: 18px; font-weight: 500; line-height: 1.4; lett
 @media (max-width: 720px) {
   html { scroll-padding-top: 85px; }
   .header-inner { min-height: 80px; grid-template-columns: minmax(0, 1fr) 135px minmax(0, 1fr); padding: 0 5%; }
+  .header-social { font-size: 10px; }
   .brand { width: 135px; height: 80px; }
   .averex-logo { width: 145px; height: 145px; }
   nav { font-size: 11px; gap: 0; }
-  .site-header nav a:first-child { display: none; }
   nav span { margin-left: 3px; }
   .hero { grid-template-columns: 1fr; min-height: auto; }
   .hero-content { padding: 40px 6% 35px; }
