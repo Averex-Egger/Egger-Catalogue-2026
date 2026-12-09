@@ -72,6 +72,10 @@ h3 { margin-top: 10px; font-size: 18px; font-weight: 500; line-height: 1.4; lett
 .steps h3 { margin-top: 18px; font-weight: 600; font-size: 16px; }
 .steps p { margin-top: 12px; color: #525f53; font-size: 13px; line-height: 1.9; }
 .catalogue-section { padding: 85px 0 65px; }
+.catalogue-links { display: flex; flex-wrap: wrap; gap: 8px 25px; margin-bottom: 20px; }
+.catalogue-links a { display: inline-flex; align-items: center; min-height: 48px; }
+.catalogue-entry + .catalogue-entry { margin-top: 40px; }
+.pdf-toolbar h3 { margin: 0; font: inherit; letter-spacing: inherit; }
 .pdf-wrapper { border: 1px solid #cfd4ca; background: #e0e2db; }
 .pdf-toolbar { padding: 18px 24px; background: #fff; display: flex; justify-content: space-between; gap: 15px; font-size: 12px; }
 .pdf-label { color: var(--muted); font-size: 9px; letter-spacing: .12em; }
