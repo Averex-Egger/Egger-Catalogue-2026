@@ -196,11 +196,15 @@ test("frontend tolerates missing buttons and unavailable fetch", async () => {
   assert.doesNotThrow(() => click());
 });
 
-test("page contains one tracker and both PDFs have valid download links", async () => {
+test("page contains one tracker and both PDFs have download, viewer and direct links", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.equal((html.match(/src="download-tracking\.js"/g) || []).length, 1);
   const links = [...html.matchAll(/(?:href|src)="([^"]+\.pdf)"/g)];
-  assert.equal(links.length, 4);
+  for (const pdf of ["Averex%20Catalogue%202026.pdf", "CLEAF%20Catalogue.pdf"]) {
+    assert.ok(html.includes(`src="${pdf}"`), `Missing viewer for ${pdf}`);
+    assert.ok(html.includes(`href="${pdf}" target="_blank"`), `Missing direct link for ${pdf}`);
+  }
+  assert.equal(links.length, 6);
   for (const [, href] of links) {
     await access(new URL(`../${decodeURIComponent(href)}`, import.meta.url));
   }
@@ -208,7 +212,7 @@ test("page contains one tracker and both PDFs have valid download links", async 
 
 test("redesign preserves the download button and has valid images and section links", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.equal((html.match(/class="button button-download/g) || []).length, 2);
+  assert.equal((html.match(/class="button button-download[^"]*" data-catalogue=/g) || []).length, 2);
   assert.match(html, /data-catalogue="egger"/);
   assert.match(html, /data-catalogue="cleaf"/);
   assert.match(html, /<html lang="sq">/);
