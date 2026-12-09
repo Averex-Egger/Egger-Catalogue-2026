@@ -272,23 +272,16 @@ button:focus-visible { outline: 3px solid #a78044; outline-offset: 3px; }
     scroll-padding-bottom: var(--contact-bar-height);
   }
   body { padding: 0 env(safe-area-inset-right, 0px) var(--contact-bar-height) env(safe-area-inset-left, 0px); }
-  .site-header .desktop-contact, .floating-whatsapp { display: none; }
-  .site-header .header-mobile-contact {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
-    border-top: 1px solid var(--line);
-    color: var(--green);
-    font-size: 13px;
-  }
-  .header-mobile-contact a {
+  .site-header .header-desktop-nav, .floating-whatsapp { display: none; }
+  .site-header .header-mobile-contact { display: flex; }
+  .header-inner .header-mobile-contact a {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 44px;
+    min-height: 40px;
+    padding-block: 0;
+    font-size: 10px;
+    white-space: nowrap;
   }
-  .header-mobile-contact a + a { border-left: 1px solid var(--line); }
   .mobile-contact {
     position: fixed;
     z-index: 21;
