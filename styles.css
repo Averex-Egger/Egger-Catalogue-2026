@@ -272,7 +272,17 @@ button:focus-visible { outline: 3px solid #a78044; outline-offset: 3px; }
     scroll-padding-bottom: var(--contact-bar-height);
   }
   body { padding: 0 env(safe-area-inset-right, 0px) var(--contact-bar-height) env(safe-area-inset-left, 0px); }
-  .site-header .desktop-contact, .floating-whatsapp { display: none; }
+  .floating-whatsapp { display: none; }
+  /* Match the desktop navigation order in the mobile header. */
+  html { scroll-padding-top: 160px; }
+  .header-inner { padding-block: 5px; }
+  .header-inner nav > a, .site-header nav > button, .header-social summary {
+    min-height: 26px;
+    padding: 4px 0;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+  .desktop-contact .contact-icon { width: 13px; height: 13px; margin-right: 3px; }
   .mobile-contact {
     position: fixed;
     z-index: 21;
