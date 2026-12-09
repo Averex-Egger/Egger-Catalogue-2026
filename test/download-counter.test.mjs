@@ -208,7 +208,7 @@ test("page contains one tracker and both PDFs have valid download links", async 
 
 test("redesign preserves the download button and has valid images and section links", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.equal((html.match(/class="button button-download/g) || []).length, 2);
+  assert.equal((html.match(/class="button button-download[^"]*" data-catalogue=/g) || []).length, 2);
   assert.match(html, /data-catalogue="egger"/);
   assert.match(html, /data-catalogue="cleaf"/);
   assert.match(html, /<html lang="sq">/);
