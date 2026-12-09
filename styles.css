@@ -11,10 +11,9 @@ em { font-weight: 400; }
 .skip-link { position: fixed; z-index: 99; left: 16px; top: -80px; background: white; padding: 12px; }
 .skip-link:focus { top: 16px; }
 .site-header { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid #edede7; }
-.header-inner { max-width: 1440px; padding: 0 5%; margin: auto; min-height: 98px; display: grid; grid-template-columns: 1fr 170px 1fr; align-items: center; }
-.header-note { font-size: 11px; line-height: 1.6; letter-spacing: .1em; text-transform: uppercase; }
-.header-note strong { font-weight: 600; }
-.brand { position: relative; width: 170px; height: 98px; overflow: hidden; }
+.header-inner { max-width: 1440px; padding: 0 5%; margin: auto; min-height: 98px; display: grid; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); align-items: center; }
+.brand { grid-column: 2; position: relative; width: 170px; height: 98px; overflow: hidden; }
+.header-inner nav { grid-column: 3; }
 .averex-logo { position: absolute; width: 170px; height: 170px; max-width: none; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 nav { display: flex; gap: 32px; justify-content: flex-end; font-size: 13px; font-weight: 600; }
 nav a { padding: 12px 0; }
@@ -101,10 +100,9 @@ h3 { margin-top: 10px; font-size: 18px; font-weight: 500; line-height: 1.4; lett
 }
 @media (max-width: 720px) {
   html { scroll-padding-top: 85px; }
-  .header-inner { min-height: 80px; grid-template-columns: 1fr 135px 1fr; padding: 0 5%; }
+  .header-inner { min-height: 80px; grid-template-columns: minmax(0, 1fr) 135px minmax(0, 1fr); padding: 0 5%; }
   .brand { width: 135px; height: 80px; }
   .averex-logo { width: 145px; height: 145px; }
-  .header-note { font-size: 8px; letter-spacing: .04em; }
   nav { font-size: 11px; gap: 0; }
   .site-header nav a:first-child { display: none; }
   nav span { margin-left: 3px; }
@@ -151,7 +149,7 @@ h3 { margin-top: 10px; font-size: 18px; font-weight: 500; line-height: 1.4; lett
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 
-.hero-materials { margin-top: 8px; }
+.hero .hero-materials { margin-top: 8px; font-size: 11px; color: #bbcbc0; }
 .site-header nav button, .mobile-contact button {
   border: 0;
   background: none;
@@ -163,8 +161,7 @@ h3 { margin-top: 10px; font-size: 18px; font-weight: 500; line-height: 1.4; lett
 .site-header nav button:hover { color: var(--averex-green); }
 button:focus-visible { outline: 3px solid #a78044; outline-offset: 3px; }
 @media (min-width: 721px) {
-  .header-inner { grid-template-columns: minmax(0, 1fr) 170px minmax(max-content, 1fr); }
-  .site-header nav { gap: clamp(12px, 2vw, 32px); }
+  .site-header nav { flex-wrap: wrap; gap: 0 clamp(12px, 2vw, 32px); }
   .site-footer { padding-right: max(5%, 96px); }
 }
 .showroom-contact { margin: 25px auto; max-width: 700px; }
