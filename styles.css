@@ -182,7 +182,7 @@ button:focus-visible { outline: 3px solid #a78044; outline-offset: 3px; }
 .showroom-contact .actions { justify-content: center; margin-top: 20px; gap: 10px; }
 .contact-icons { position: absolute; pointer-events: none; }
 .mobile-contact { display: none; }
-.mobile-contact svg, .floating-whatsapp svg {
+.mobile-contact svg, .floating-whatsapp svg, .contact-icon {
   width: 21px;
   height: 21px;
   fill: none;
@@ -190,6 +190,15 @@ button:focus-visible { outline: 3px solid #a78044; outline-offset: 3px; }
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.contact-icon { width: 16px; height: 16px; flex: none; vertical-align: middle; }
+.desktop-contact .contact-icon, .site-footer .contact-icon { margin-right: 5px; }
+.showroom-contact .button { gap: 8px; justify-content: center; }
+.showroom-contact .maps-averex-logo {
+  flex: none;
+  width: 42px;
+  height: 22px;
+  background: url("Averex Logo.png") center / 47px no-repeat;
 }
 .floating-whatsapp {
   position: fixed;
