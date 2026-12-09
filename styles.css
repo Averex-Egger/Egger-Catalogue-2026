@@ -14,7 +14,7 @@ em { font-weight: 400; }
 .header-inner { max-width: 1440px; padding: 0 5%; margin: auto; min-height: 98px; display: grid; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); align-items: center; }
 .brand { grid-column: 2; position: relative; width: 170px; height: 98px; overflow: hidden; }
 .header-inner nav { grid-column: 3; }
-.header-social { grid-column: 1; justify-self: start; position: relative; font-size: 13px; font-weight: 600; }
+.header-social { position: relative; }
 .header-social summary {
   display: flex;
   align-items: center;
@@ -38,7 +38,7 @@ em { font-weight: 400; }
 .header-social-links {
   position: absolute;
   top: 100%;
-  left: 0;
+  right: 0;
   min-width: 144px;
   background: #fff;
   border: 1px solid var(--line);
@@ -139,10 +139,12 @@ h3 { margin-top: 10px; font-size: 18px; font-weight: 500; line-height: 1.4; lett
 @media (max-width: 720px) {
   html { scroll-padding-top: 85px; }
   .header-inner { min-height: 80px; grid-template-columns: minmax(0, 1fr) 135px minmax(0, 1fr); padding: 0 5%; }
-  .header-social { font-size: 10px; }
   .brand { width: 135px; height: 80px; }
   .averex-logo { width: 145px; height: 145px; }
   nav { font-size: 11px; gap: 0; }
+  .header-inner nav { flex-direction: column; align-items: flex-end; }
+  .header-inner nav > a { padding-block: 8px; }
+  .header-social summary { min-height: 44px; font-size: 10px; }
   nav span { margin-left: 3px; }
   .hero { grid-template-columns: 1fr; min-height: auto; }
   .hero-content { padding: 40px 6% 35px; }
